@@ -1,0 +1,36 @@
+name: Cyclops
+description: Lets Cyclops explore and test the app this job started, from inside your CI.
+inputs:
+  url:
+    description: Where the app runs on this runner, such as http://localhost:3000.
+    required: true
+  environment:
+    description: The Cyclops environment this run serves (sandbox, staging or production).
+    required: true
+  login-url:
+    description: The login page, absolute or a path. Must share the url's origin.
+    required: false
+  login-username:
+    description: The test user's name, shown in snapshots. Use login-username-secret to hide it.
+    required: false
+  login-username-secret:
+    description: Instead of login-username, the NAME of a CYCLOPS_SECRET_* variable holding it.
+    required: false
+  login-password-secret:
+    description: The NAME of the CYCLOPS_SECRET_* variable holding the password (default TEST_USER_PASSWORD).
+    required: false
+  allowed-hosts:
+    description: Extra host:port entries the browser may reach, comma-separated. No wildcards.
+    required: false
+  fail-on:
+    description: >-
+      Which failing tests fail the build: critical (the default), any, or never.
+    required: false
+    default: critical
+  api-url:
+    description: The Cyclops API origin.
+    required: false
+    default: https://api.getcyclops.io
+runs:
+  using: node24
+  main: dist/index.js
